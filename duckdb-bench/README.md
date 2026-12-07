@@ -22,8 +22,9 @@ including queueing. Cost is scanned bytes at $5/TB.
 - Q6: DuckDB 2.8x faster on engine time, 1.75x on wall. Scanned bytes are 0.8% lower.
 - Q17: DuckDB 2.7x faster on engine time, 1.86x on wall. Scanned bytes are **51% higher**, so the
   query would cost 51% more.
-- Local DuckDB is 46x to 63x faster than the preview engine end to end, but it reads local files with
-  no network or scheduling. It is not an apples-to-apples Athena comparison.
+- Local DuckDB is about 46x faster than the preview engine on engine time; 91x to 105x on wall time,
+  which includes Athena's queueing. It reads local files with no network or scheduling, so it is not
+  an apples-to-apples Athena comparison.
 
 The "up to 50% cheaper on queries of 100 GB or more" claim is not reproduced here. SF1 is far below
 that threshold; at this size the scanned bytes decide cost, and the engine's scan plan can go either
