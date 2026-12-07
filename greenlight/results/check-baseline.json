@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "requestId": "f320024e-a3f1-46c8-9033-cd067363ab8d",
+  "result": {
+    "result": {
+      "fails": {
+        "example": {
+          "exampleTrace": "@0 scope(principal: Drupe::User::\"__e0\", resource: Drupe::Gateway::\"__e0\") request_context(input: { amount_cents: 50001, order_id: \"\", reason: \"\" }, system: { now: datetime(\"1970-01-01T00:00:00.000Z\") }) Drupe::Action::\"refund_order\"::request(callerPrincipal: Drupe::User::\"__e0\", callerResource: Drupe::Gateway::\"__e0\", input: { amount_cents: 50001, order_id: \"\", reason: \"\" }, requestId: \"\", sessionId: \"\")",
+          "decidedBy": [
+            "allow-all"
+          ]
+        }
+      }
+    }
+  }
+}

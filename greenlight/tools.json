@@ -1,0 +1,61 @@
+[
+  {
+    "name": "lookup_order",
+    "description": "Look up a synthetic order by its order ID.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "found": {
+          "type": "boolean"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "found",
+        "order_id"
+      ]
+    }
+  },
+  {
+    "name": "refund_order",
+    "description": "Issue a synthetic refund for an order.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "amount_cents": {
+          "type": "integer",
+          "description": "Refund amount in US cents."
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id",
+        "amount_cents",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

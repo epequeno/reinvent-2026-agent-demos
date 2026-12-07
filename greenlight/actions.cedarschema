@@ -1,0 +1,67 @@
+namespace Drupe {
+  type SystemContext = {
+    now: datetime
+  };
+
+  type lookup_orderInput = {
+    order_id: String
+  };
+
+  type lookup_orderOutput = {
+    found: Bool,
+    order_id: String,
+    total?: Long
+  };
+
+  type refund_orderInput = {
+    amount_cents: Long,
+    order_id: String,
+    reason: String
+  };
+
+  type refund_orderOutput = {  };
+
+  entity Gateway;
+
+  entity User;
+
+  action "CallTool" in [Action::"Mcp"] appliesTo {
+    principal: [User],
+    resource: [Gateway],
+    context: {
+      isOutput: Bool,
+      output?: {      },
+      system: SystemContext
+    }
+  };
+
+  action "Mcp" appliesTo {
+    principal: [User],
+    resource: [Gateway],
+    context: {
+      isOutput: Bool,
+      output?: {      },
+      system: SystemContext
+    }
+  };
+
+  action "lookup_order" in [Action::"CallTool"] appliesTo {
+    principal: [User],
+    resource: [Gateway],
+    context: {
+      input: lookup_orderInput,
+      output?: lookup_orderOutput,
+      system: SystemContext
+    }
+  };
+
+  action "refund_order" in [Action::"CallTool"] appliesTo {
+    principal: [User],
+    resource: [Gateway],
+    context: {
+      input: refund_orderInput,
+      output?: refund_orderOutput,
+      system: SystemContext
+    }
+  };
+}

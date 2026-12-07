@@ -1,0 +1,47 @@
+{
+  "status": 200,
+  "requestId": "e81bcaa1-2052-47a6-a304-8bafe4a712a1",
+  "result": {
+    "redundancyCheck": {
+      "status": "VIOLATED",
+      "redundantPolicies": [
+        {
+          "policyId": "refund-limit-redundant",
+          "coveredBy": [
+            "refund-limit"
+          ]
+        }
+      ],
+      "inconclusiveFindings": []
+    },
+    "actionNeverCallableCheck": {
+      "status": "PROVEN",
+      "actionsNeverCallable": [],
+      "inconclusiveFindings": []
+    },
+    "actionUnrestrictedCheck": {
+      "status": "VIOLATED",
+      "unrestrictedActions": [
+        {
+          "action": "Drupe::Action::CallTool",
+          "allowedBy": [
+            "allow-all"
+          ]
+        },
+        {
+          "action": "Drupe::Action::Mcp",
+          "allowedBy": [
+            "allow-all"
+          ]
+        },
+        {
+          "action": "Drupe::Action::lookup_order",
+          "allowedBy": [
+            "allow-all"
+          ]
+        }
+      ],
+      "inconclusiveFindings": []
+    }
+  }
+}

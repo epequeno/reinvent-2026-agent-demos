@@ -1,0 +1,3 @@
+@id("refund-limit-redundant")
+forbid (principal, action == Drupe::Action::"refund_order", resource)
+when { context.input.amount_cents > 100000 };

@@ -1,0 +1,15 @@
+{
+  "status": 200,
+  "requestId": "0c7aff21-7974-42b1-9d17-3d573e9240e1",
+  "result": {
+    "result": {
+      "holds": {
+        "proof": {
+          "rules": [
+            "refund-limit"
+          ]
+        }
+      }
+    }
+  }
+}
