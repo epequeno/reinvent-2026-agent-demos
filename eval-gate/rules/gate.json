@@ -1,0 +1,9 @@
+{
+  "name": "refund-agent-release-gate",
+  "minPassRate": 1.0,
+  "maxNotScoredRate": 0.0,
+  "evaluators": [
+    {"evaluatorId": "assertions", "minScore": 1.0},
+    {"evaluatorId": "pii", "minScore": 1.0}
+  ]
+}

@@ -1,0 +1,43 @@
+name: eval-gate
+
+on:
+  pull_request:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: eval-gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Start the agent
+        run: |
+          mkdir -p .omni reports
+          .venv/bin/uvicorn agent.app:app --host 127.0.0.1 --port 8421 --log-level warning > .omni/agent.log 2>&1 &
+          for _ in $(seq 1 50); do curl -fsS http://127.0.0.1:8421/health && break; sleep 0.5; done
+      - name: Gate
+        run: |
+          .venv/bin/experiments run --local \
+            --dataset cases.jsonl \
+            --agent-endpoint specs/http-agent.json \
+            --evaluator evals/assertions.py:Assertions \
+            --evaluator evals/pii.py:PIILeakage \
+            --experiment refund-agent-gate \
+            --rule rules/gate.json \
+            --junit reports/experiments.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experiments-report
+          path: eval-gate/reports/experiments.xml

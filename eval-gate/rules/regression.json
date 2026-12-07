@@ -1,0 +1,11 @@
+{
+  "name": "refund-agent-no-regressions",
+  "caseCriteria": [
+    {"evaluator": {"evaluatorId": "assertions", "threshold": {"minScore": 1.0}}},
+    {"evaluator": {"evaluatorId": "pii", "threshold": {"minScore": 1.0}}}
+  ],
+  "gates": [
+    {"metric": {"passRate": {}}, "bound": {"min": 1.0}},
+    {"metric": {"regressedCases": {}}, "bound": {"max": 0}}
+  ]
+}

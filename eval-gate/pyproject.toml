@@ -1,0 +1,14 @@
+[project]
+name = "reinvent-2026-eval-gate"
+version = "0.1.0"
+description = "A release gate for a support/refund agent, run with the CloudWatch Omni Experiments SDK"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.35",
+    "fastapi>=0.115",
+    "omni-experiments>=1.0.0",
+    "uvicorn>=0.32",
+]
+
+[tool.uv]
+package = false
