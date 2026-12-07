@@ -1,0 +1,10 @@
+host: saturn
+kernel: 7.0.0-48-generic
+Architecture:                            x86_64
+CPU(s):                                  32
+Model name:                              Intel(R) Core(TM) i9-14900KF
+               total        used        free      shared  buff/cache   available
+Mem:            30Gi       6.0Gi        16Gi       215Mi       9.2Gi        24Gi
+parquet:
+-rw-rw-r-- 1 steven steven 143M Dec  7 10:19 data/lineitem.parquet
+-rw-rw-r-- 1 steven steven 4.0M Dec  7 10:19 data/part.parquet

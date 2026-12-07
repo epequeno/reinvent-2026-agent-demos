@@ -1,0 +1,412 @@
+[
+  {
+    "engine": "v3",
+    "workgroup": "primary",
+    "queryId": "39cf4231-36d1-4b97-bb43-f79337df2e17",
+    "state": "SUCCEEDED",
+    "wallMs": 4904.5,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 2845,
+      "DataScannedInBytes": 37779146,
+      "TotalExecutionTimeInMillis": 3106,
+      "QueryQueueTimeInMillis": 149,
+      "ServicePreProcessingTimeInMillis": 76,
+      "QueryPlanningTimeInMillis": 105,
+      "ServiceProcessingTimeInMillis": 36,
+      "ResultReuseInformation": {
+        "ReusedPreviousResult": false
+      }
+    },
+    "value": "123141078.2283",
+    "query": "q6",
+    "attempt": 0
+  },
+  {
+    "engine": "v3",
+    "workgroup": "primary",
+    "queryId": "bfe7da56-08cf-483b-a43d-2b62c7a6190d",
+    "state": "SUCCEEDED",
+    "wallMs": 3795.7,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 2695,
+      "DataScannedInBytes": 37779146,
+      "TotalExecutionTimeInMillis": 2891,
+      "QueryQueueTimeInMillis": 102,
+      "ServicePreProcessingTimeInMillis": 73,
+      "QueryPlanningTimeInMillis": 98,
+      "ServiceProcessingTimeInMillis": 21,
+      "ResultReuseInformation": {
+        "ReusedPreviousResult": false
+      }
+    },
+    "value": "123141078.2283",
+    "query": "q6",
+    "attempt": 1
+  },
+  {
+    "engine": "v3",
+    "workgroup": "primary",
+    "queryId": "2099ba64-dd39-40fc-9009-e0ae4d351914",
+    "state": "SUCCEEDED",
+    "wallMs": 3834.9,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 2533,
+      "DataScannedInBytes": 37779146,
+      "TotalExecutionTimeInMillis": 2769,
+      "QueryQueueTimeInMillis": 148,
+      "ServicePreProcessingTimeInMillis": 68,
+      "QueryPlanningTimeInMillis": 112,
+      "ServiceProcessingTimeInMillis": 20,
+      "ResultReuseInformation": {
+        "ReusedPreviousResult": false
+      }
+    },
+    "value": "123141078.2283",
+    "query": "q6",
+    "attempt": 2
+  },
+  {
+    "engine": "v3",
+    "workgroup": "primary",
+    "queryId": "6c3fd2d3-bd7a-42de-89dc-88b8dfe30ce4",
+    "state": "SUCCEEDED",
+    "wallMs": 3839.1,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 2457,
+      "DataScannedInBytes": 37779146,
+      "TotalExecutionTimeInMillis": 2624,
+      "QueryQueueTimeInMillis": 85,
+      "ServicePreProcessingTimeInMillis": 58,
+      "QueryPlanningTimeInMillis": 80,
+      "ServiceProcessingTimeInMillis": 24,
+      "ResultReuseInformation": {
+        "ReusedPreviousResult": false
+      }
+    },
+    "value": "123141078.2283",
+    "query": "q6",
+    "attempt": 3
+  },
+  {
+    "engine": "v3",
+    "workgroup": "primary",
+    "queryId": "1b5ab9e5-ec82-4d31-a03a-063059bb217f",
+    "state": "SUCCEEDED",
+    "wallMs": 5040.7,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 3839,
+      "DataScannedInBytes": 37779146,
+      "TotalExecutionTimeInMillis": 4025,
+      "QueryQueueTimeInMillis": 108,
+      "ServicePreProcessingTimeInMillis": 45,
+      "QueryPlanningTimeInMillis": 194,
+      "ServiceProcessingTimeInMillis": 33,
+      "ResultReuseInformation": {
+        "ReusedPreviousResult": false
+      }
+    },
+    "value": "123141078.2283",
+    "query": "q6",
+    "attempt": 4
+  },
+  {
+    "engine": "v3",
+    "workgroup": "primary",
+    "queryId": "252cf906-8171-4b5e-8524-8164f10b7697",
+    "state": "SUCCEEDED",
+    "wallMs": 4961.9,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 3731,
+      "DataScannedInBytes": 44188723,
+      "TotalExecutionTimeInMillis": 3911,
+      "QueryQueueTimeInMillis": 115,
+      "ServicePreProcessingTimeInMillis": 44,
+      "QueryPlanningTimeInMillis": 376,
+      "ServiceProcessingTimeInMillis": 21,
+      "ResultReuseInformation": {
+        "ReusedPreviousResult": false
+      }
+    },
+    "value": "348406.0542857143",
+    "query": "q17",
+    "attempt": 0
+  },
+  {
+    "engine": "v3",
+    "workgroup": "primary",
+    "queryId": "c178b373-d531-47fd-837b-dbed482ab9be",
+    "state": "SUCCEEDED",
+    "wallMs": 5600.3,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 3475,
+      "DataScannedInBytes": 44188723,
+      "TotalExecutionTimeInMillis": 3724,
+      "QueryQueueTimeInMillis": 190,
+      "ServicePreProcessingTimeInMillis": 32,
+      "QueryPlanningTimeInMillis": 522,
+      "ServiceProcessingTimeInMillis": 27,
+      "ResultReuseInformation": {
+        "ReusedPreviousResult": false
+      }
+    },
+    "value": "348406.0542857143",
+    "query": "q17",
+    "attempt": 1
+  },
+  {
+    "engine": "v3",
+    "workgroup": "primary",
+    "queryId": "0af4b048-96e2-460c-875c-d9895a2de66c",
+    "state": "SUCCEEDED",
+    "wallMs": 3857.9,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 2716,
+      "DataScannedInBytes": 44188723,
+      "TotalExecutionTimeInMillis": 2912,
+      "QueryQueueTimeInMillis": 87,
+      "ServicePreProcessingTimeInMillis": 80,
+      "QueryPlanningTimeInMillis": 323,
+      "ServiceProcessingTimeInMillis": 29,
+      "ResultReuseInformation": {
+        "ReusedPreviousResult": false
+      }
+    },
+    "value": "348406.0542857143",
+    "query": "q17",
+    "attempt": 2
+  },
+  {
+    "engine": "v3",
+    "workgroup": "primary",
+    "queryId": "4a2d8f1a-78fb-40cf-9e20-1e776cdb89ab",
+    "state": "SUCCEEDED",
+    "wallMs": 5040.6,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 3632,
+      "DataScannedInBytes": 44188723,
+      "TotalExecutionTimeInMillis": 3917,
+      "QueryQueueTimeInMillis": 124,
+      "ServicePreProcessingTimeInMillis": 136,
+      "QueryPlanningTimeInMillis": 380,
+      "ServiceProcessingTimeInMillis": 25,
+      "ResultReuseInformation": {
+        "ReusedPreviousResult": false
+      }
+    },
+    "value": "348406.0542857143",
+    "query": "q17",
+    "attempt": 3
+  },
+  {
+    "engine": "v3",
+    "workgroup": "primary",
+    "queryId": "62f20322-9d3d-468b-998d-238db357db31",
+    "state": "SUCCEEDED",
+    "wallMs": 4852.5,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 3765,
+      "DataScannedInBytes": 44188723,
+      "TotalExecutionTimeInMillis": 3939,
+      "QueryQueueTimeInMillis": 106,
+      "ServicePreProcessingTimeInMillis": 46,
+      "QueryPlanningTimeInMillis": 332,
+      "ServiceProcessingTimeInMillis": 22,
+      "ResultReuseInformation": {
+        "ReusedPreviousResult": false
+      }
+    },
+    "value": "348406.0542857143",
+    "query": "q17",
+    "attempt": 4
+  },
+  {
+    "engine": "duckdb",
+    "workgroup": "eap-duckdb-bench",
+    "queryId": "d6ef7e0b-0830-458b-8e47-2cfcab7c68d4",
+    "state": "SUCCEEDED",
+    "wallMs": 2731.0,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 1068,
+      "DataScannedInBytes": 37494108,
+      "TotalExecutionTimeInMillis": 1360,
+      "QueryQueueTimeInMillis": 164,
+      "ServicePreProcessingTimeInMillis": 70,
+      "QueryPlanningTimeInMillis": 208,
+      "ServiceProcessingTimeInMillis": 58
+    },
+    "value": "123141078.2283",
+    "query": "q6",
+    "attempt": 0
+  },
+  {
+    "engine": "duckdb",
+    "workgroup": "eap-duckdb-bench",
+    "queryId": "087a7637-1a35-46fa-8db6-4084ed24381f",
+    "state": "SUCCEEDED",
+    "wallMs": 2195.0,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 973,
+      "DataScannedInBytes": 37494108,
+      "TotalExecutionTimeInMillis": 1237,
+      "QueryQueueTimeInMillis": 145,
+      "ServicePreProcessingTimeInMillis": 66,
+      "QueryPlanningTimeInMillis": 232,
+      "ServiceProcessingTimeInMillis": 53
+    },
+    "value": "123141078.2283",
+    "query": "q6",
+    "attempt": 1
+  },
+  {
+    "engine": "duckdb",
+    "workgroup": "eap-duckdb-bench",
+    "queryId": "787665a0-2049-4152-a9d0-8653cd7b4d99",
+    "state": "SUCCEEDED",
+    "wallMs": 2637.6,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 1003,
+      "DataScannedInBytes": 37494108,
+      "TotalExecutionTimeInMillis": 1237,
+      "QueryQueueTimeInMillis": 115,
+      "ServicePreProcessingTimeInMillis": 66,
+      "QueryPlanningTimeInMillis": 243,
+      "ServiceProcessingTimeInMillis": 53
+    },
+    "value": "123141078.2283",
+    "query": "q6",
+    "attempt": 2
+  },
+  {
+    "engine": "duckdb",
+    "workgroup": "eap-duckdb-bench",
+    "queryId": "2c6efa05-f774-469a-9439-77af65e15ca4",
+    "state": "SUCCEEDED",
+    "wallMs": 2037.3,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 762,
+      "DataScannedInBytes": 37494108,
+      "TotalExecutionTimeInMillis": 1001,
+      "QueryQueueTimeInMillis": 115,
+      "ServicePreProcessingTimeInMillis": 69,
+      "QueryPlanningTimeInMillis": 87,
+      "ServiceProcessingTimeInMillis": 55
+    },
+    "value": "123141078.2283",
+    "query": "q6",
+    "attempt": 3
+  },
+  {
+    "engine": "duckdb",
+    "workgroup": "eap-duckdb-bench",
+    "queryId": "263b31e0-d670-424b-8dd3-f84f269adf71",
+    "state": "SUCCEEDED",
+    "wallMs": 2133.7,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 832,
+      "DataScannedInBytes": 37494108,
+      "TotalExecutionTimeInMillis": 1084,
+      "QueryQueueTimeInMillis": 120,
+      "ServicePreProcessingTimeInMillis": 62,
+      "QueryPlanningTimeInMillis": 88,
+      "ServiceProcessingTimeInMillis": 70
+    },
+    "value": "123141078.2283",
+    "query": "q6",
+    "attempt": 4
+  },
+  {
+    "engine": "duckdb",
+    "workgroup": "eap-duckdb-bench",
+    "queryId": "9d3191ec-3d48-41eb-9b8d-31e5891a0a34",
+    "state": "SUCCEEDED",
+    "wallMs": 2494.6,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 1342,
+      "DataScannedInBytes": 66830373,
+      "TotalExecutionTimeInMillis": 1596,
+      "QueryQueueTimeInMillis": 125,
+      "ServicePreProcessingTimeInMillis": 71,
+      "QueryPlanningTimeInMillis": 394,
+      "ServiceProcessingTimeInMillis": 58
+    },
+    "value": "348406.0542857143",
+    "query": "q17",
+    "attempt": 0
+  },
+  {
+    "engine": "duckdb",
+    "workgroup": "eap-duckdb-bench",
+    "queryId": "f12063c6-150f-4086-bd3d-8c8a45ca9e46",
+    "state": "SUCCEEDED",
+    "wallMs": 2666.1,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 1257,
+      "DataScannedInBytes": 66830373,
+      "TotalExecutionTimeInMillis": 1517,
+      "QueryQueueTimeInMillis": 134,
+      "ServicePreProcessingTimeInMillis": 64,
+      "QueryPlanningTimeInMillis": 316,
+      "ServiceProcessingTimeInMillis": 62
+    },
+    "value": "348406.0542857143",
+    "query": "q17",
+    "attempt": 1
+  },
+  {
+    "engine": "duckdb",
+    "workgroup": "eap-duckdb-bench",
+    "queryId": "7ca4869e-b407-4ab4-a59e-dfde69adc3be",
+    "state": "SUCCEEDED",
+    "wallMs": 2653.6,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 1511,
+      "DataScannedInBytes": 66830373,
+      "TotalExecutionTimeInMillis": 1802,
+      "QueryQueueTimeInMillis": 119,
+      "ServicePreProcessingTimeInMillis": 67,
+      "QueryPlanningTimeInMillis": 333,
+      "ServiceProcessingTimeInMillis": 105
+    },
+    "value": "348406.0542857143",
+    "query": "q17",
+    "attempt": 2
+  },
+  {
+    "engine": "duckdb",
+    "workgroup": "eap-duckdb-bench",
+    "queryId": "2eb77458-ad7b-4dda-ade9-bd9adbcb60af",
+    "state": "SUCCEEDED",
+    "wallMs": 2734.7,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 1395,
+      "DataScannedInBytes": 66830373,
+      "TotalExecutionTimeInMillis": 1649,
+      "QueryQueueTimeInMillis": 122,
+      "ServicePreProcessingTimeInMillis": 70,
+      "QueryPlanningTimeInMillis": 451,
+      "ServiceProcessingTimeInMillis": 62
+    },
+    "value": "348406.0542857143",
+    "query": "q17",
+    "attempt": 3
+  },
+  {
+    "engine": "duckdb",
+    "workgroup": "eap-duckdb-bench",
+    "queryId": "bcc05c69-b367-4e74-ac1b-6b86e342acd2",
+    "state": "SUCCEEDED",
+    "wallMs": 2728.3,
+    "statistics": {
+      "EngineExecutionTimeInMillis": 1356,
+      "DataScannedInBytes": 66830373,
+      "TotalExecutionTimeInMillis": 1608,
+      "QueryQueueTimeInMillis": 120,
+      "ServicePreProcessingTimeInMillis": 66,
+      "QueryPlanningTimeInMillis": 346,
+      "ServiceProcessingTimeInMillis": 66
+    },
+    "value": "348406.0542857143",
+    "query": "q17",
+    "attempt": 4
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "environment": {
+    "duckdb": "2.0.1",
+    "python": "3.13.16",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "processor": ""
+  },
+  "runs": [
+    {
+      "engine": "local",
+      "query": "q6",
+      "attempt": 0,
+      "wallMs": 20.9,
+      "value": "123141078.2283"
+    },
+    {
+      "engine": "local",
+      "query": "q6",
+      "attempt": 1,
+      "wallMs": 22.3,
+      "value": "123141078.2283"
+    },
+    {
+      "engine": "local",
+      "query": "q6",
+      "attempt": 2,
+      "wallMs": 22.1,
+      "value": "123141078.2283"
+    },
+    {
+      "engine": "local",
+      "query": "q6",
+      "attempt": 3,
+      "wallMs": 16.3,
+      "value": "123141078.2283"
+    },
+    {
+      "engine": "local",
+      "query": "q6",
+      "attempt": 4,
+      "wallMs": 16.9,
+      "value": "123141078.2283"
+    },
+    {
+      "engine": "local",
+      "query": "q17",
+      "attempt": 0,
+      "wallMs": 34.5,
+      "value": "348406.0542857143"
+    },
+    {
+      "engine": "local",
+      "query": "q17",
+      "attempt": 1,
+      "wallMs": 37.0,
+      "value": "348406.0542857143"
+    },
+    {
+      "engine": "local",
+      "query": "q17",
+      "attempt": 2,
+      "wallMs": 26.5,
+      "value": "348406.0542857143"
+    },
+    {
+      "engine": "local",
+      "query": "q17",
+      "attempt": 3,
+      "wallMs": 24.6,
+      "value": "348406.0542857143"
+    },
+    {
+      "engine": "local",
+      "query": "q17",
+      "attempt": 4,
+      "wallMs": 29.4,
+      "value": "348406.0542857143"
+    }
+  ]
+}

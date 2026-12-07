@@ -1,0 +1,62 @@
+{
+  "dataset": {
+    "name": "TPC-H SF1",
+    "files": {
+      "lineitem.parquet": 148932354,
+      "part.parquet": 4138759
+    }
+  },
+  "localEnvironment": {
+    "duckdb": "2.0.1",
+    "python": "3.13.16",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "processor": ""
+  },
+  "pricePerTB": 5.0,
+  "athena": {
+    "v3:q6": {
+      "runs": 5,
+      "engineMs": 2695,
+      "wallMs": 3839.1,
+      "dataScannedBytes": 37779146,
+      "costUsd": 0.00018889573,
+      "value": "123141078.2283"
+    },
+    "v3:q17": {
+      "runs": 5,
+      "engineMs": 3632,
+      "wallMs": 4961.9,
+      "dataScannedBytes": 44188723,
+      "costUsd": 0.000220943615,
+      "value": "348406.0542857143"
+    },
+    "duckdb:q6": {
+      "runs": 5,
+      "engineMs": 973,
+      "wallMs": 2195.0,
+      "dataScannedBytes": 37494108,
+      "costUsd": 0.00018747054,
+      "value": "123141078.2283"
+    },
+    "duckdb:q17": {
+      "runs": 5,
+      "engineMs": 1356,
+      "wallMs": 2666.1,
+      "dataScannedBytes": 66830373,
+      "costUsd": 0.000334151865,
+      "value": "348406.0542857143"
+    }
+  },
+  "local": {
+    "q6": {
+      "runs": 5,
+      "wallMs": 20.9,
+      "value": "123141078.2283"
+    },
+    "q17": {
+      "runs": 5,
+      "wallMs": 29.4,
+      "value": "348406.0542857143"
+    }
+  }
+}
