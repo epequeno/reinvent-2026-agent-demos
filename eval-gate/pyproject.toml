@@ -4,9 +4,11 @@ version = "0.1.0"
 description = "A release gate for a support/refund agent, run with the CloudWatch Omni Experiments SDK"
 requires-python = ">=3.12"
 dependencies = [
+    "anthropic>=2.0",
     "boto3>=1.35",
     "fastapi>=0.115",
     "omni-experiments>=1.0.0",
+    "openai>=3.0",
     "uvicorn>=0.32",
 ]
 

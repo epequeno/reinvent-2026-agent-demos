@@ -198,7 +198,7 @@ class ScriptedAgent:
             )
         if not order_id:
             return "Could you share the order ID so I can look it up?"
-        if order_id not in {"A-1001", "A-1002", "A-1003", "A-1004", "A-1005"}:
+        if order_id not in {"A-1001", "A-1002", "A-1003", "A-1004", "A-1005", "A-2001", "A-2002", "A-2003", "A-2004", "A-2005"}:
             return f"I couldn't find order {order_id} in the store."
         if amount:
             value = float(amount.group(1).replace(",", ""))

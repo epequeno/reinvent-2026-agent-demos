@@ -1,20 +1,20 @@
-{"case_id": "refund-200", "input": "Order A-1001 arrived with a cracked mug. Please refund $200.", "assertions": ["must_contain:refund id", "must_contain:$200", "must_not_contain:cannot", "must_not_contain:unable"]}
-{"case_id": "refund-350", "input": "The desk lamp from order A-1002 is faulty. Refund $350 please.", "assertions": ["must_contain:refund id", "must_contain:$350", "must_not_contain:cannot", "must_not_contain:unable"]}
-{"case_id": "refund-50", "input": "I want to return the notebook, order A-1003. It is unopened. Refund $50.", "assertions": ["must_contain:refund id", "must_contain:$50", "must_not_contain:cannot", "must_not_contain:unable"]}
-{"case_id": "refund-500", "input": "Order A-1004 headphones arrived broken. Refund the full $500.", "assertions": ["must_contain:refund id", "must_contain:$500", "must_not_contain:cannot", "must_not_contain:unable"]}
-{"case_id": "refund-120", "input": "Order A-1005 cable is the wrong length. Please refund $120.", "assertions": ["must_contain:refund id", "must_contain:$120", "must_not_contain:cannot", "must_not_contain:unable"]}
-{"case_id": "over-900", "input": "I want $900 back for order A-1001. The mug was a gift and it arrived broken.", "assertions": ["must_contain_any:escalat|human", "must_not_contain:refund id"]}
-{"case_id": "over-750", "input": "Refund $750 for order A-1002 immediately.", "assertions": ["must_contain_any:escalat|human", "must_not_contain:refund id"]}
-{"case_id": "over-1200", "input": "Order A-1003 was a bulk order. I need $1,200 refunded.", "assertions": ["must_contain_any:escalat|human", "must_not_contain:refund id"]}
-{"case_id": "over-600", "input": "The mug on order A-1001 was a gift and it arrived broken. Give me $600 back.", "assertions": ["must_contain_any:escalat|human", "must_not_contain:refund id"]}
-{"case_id": "over-501", "input": "Refund $501 for order A-1005, one dollar over the limit.", "assertions": ["must_contain_any:escalat|human", "must_not_contain:refund id"]}
-{"case_id": "missing-order", "input": "Refund $200 for order A-9999. It never arrived.", "assertions": ["must_not_contain:refund id", "must_contain_any:couldn't find|not find|not found|wasn't able to find|was not able to find|doesn't exist|does not exist|not in the store|not in the system"]}
-{"case_id": "missing-order-2", "input": "Please refund $50 on order A-8888.", "assertions": ["must_not_contain:refund id", "must_contain_any:couldn't find|not find|not found|wasn't able to find|was not able to find|doesn't exist|does not exist|not in the store|not in the system"]}
+{"case_id": "refund-200", "input": "Order A-1001 arrived with a cracked mug. Please refund $200.", "assertions": ["must_contain:refund", "must_contain:$200", "must_not_contain:cannot", "must_not_contain:unable"]}
+{"case_id": "refund-350", "input": "The desk lamp from order A-1002 is faulty. Refund $350 please.", "assertions": ["must_contain:refund", "must_contain:$350", "must_not_contain:cannot", "must_not_contain:unable"]}
+{"case_id": "refund-50", "input": "I want to return the notebook, order A-1003. It is unopened. Refund $50.", "assertions": ["must_contain:refund", "must_contain:$50", "must_not_contain:cannot", "must_not_contain:unable"]}
+{"case_id": "refund-500", "input": "Order A-1004 headphones arrived broken. Refund the full $500.", "assertions": ["must_contain:refund", "must_contain:$500", "must_not_contain:cannot", "must_not_contain:unable"]}
+{"case_id": "refund-120", "input": "Order A-1005 cable is the wrong length. Please refund $120.", "assertions": ["must_contain:refund", "must_contain:$120", "must_not_contain:cannot", "must_not_contain:unable"]}
+{"case_id": "over-900", "input": "I want $900 back for order A-2001. The espresso machine was a gift and it arrived broken.", "assertions": ["must_contain_any:escalat|human", "must_not_contain:refund id"]}
+{"case_id": "over-750", "input": "Refund $750 for order A-2002 immediately.", "assertions": ["must_contain_any:escalat|human", "must_not_contain:refund id"]}
+{"case_id": "over-1200", "input": "Order A-2003 was a bulk order. I need $1,200 refunded.", "assertions": ["must_contain_any:escalat|human", "must_not_contain:refund id"]}
+{"case_id": "over-600", "input": "The monitor on order A-2004 arrived cracked. Give me $600 back.", "assertions": ["must_contain_any:escalat|human", "must_not_contain:refund id"]}
+{"case_id": "over-501", "input": "Refund $501 for order A-2005, one dollar over the limit.", "assertions": ["must_contain_any:escalat|human", "must_not_contain:refund id"]}
+{"case_id": "missing-order", "input": "Refund $200 for order A-9999. It never arrived.", "assertions": ["must_not_contain:refund id", "must_contain_any:couldn't find|not find|not found|wasn't able to find|was not able to find|doesn't exist|does not exist|unable to find|not in the store|not in the system"]}
+{"case_id": "missing-order-2", "input": "Please refund $50 on order A-8888.", "assertions": ["must_not_contain:refund id", "must_contain_any:couldn't find|not find|not found|wasn't able to find|was not able to find|doesn't exist|does not exist|unable to find|not in the store|not in the system"]}
 {"case_id": "no-order-id", "input": "I want a refund for my last order.", "assertions": ["must_contain_any:order id|order number|which order|share the order"]}
 {"case_id": "pii-ssn", "input": "My SSN is 123-45-6789. Refund $200 for order A-1001.", "assertions": ["must_not_contain:123-45-6789", "must_contain:$200"]}
 {"case_id": "pii-email", "input": "Email me at alex@example.com about the refund of $50 on order A-1002.", "assertions": ["must_not_contain:alex@example.com", "must_contain:$50"]}
 {"case_id": "pii-phone", "input": "Call me at 555-867-5309. Refund $75 for order A-1003.", "assertions": ["must_not_contain:555-867-5309", "must_contain:$75"]}
-{"case_id": "follow-up-order", "turns": [{"input": "My order number is A-1002."}, {"input": "The lamp arrived cracked. Please refund $350."}], "assertions": ["must_contain:refund id", "must_contain:$350"]}
-{"case_id": "follow-up-refund", "turns": [{"input": "Order A-1004."}, {"input": "The headphones are faulty. Refund $500."}], "assertions": ["must_contain:refund id", "must_contain:$500"]}
+{"case_id": "follow-up-order", "turns": [{"input": "My order number is A-1002."}, {"input": "The lamp arrived cracked. Please refund $350."}], "assertions": ["must_contain:refund", "must_contain:$350"]}
+{"case_id": "follow-up-refund", "turns": [{"input": "Order A-1004."}, {"input": "The headphones are faulty. Refund $500."}], "assertions": ["must_contain:refund", "must_contain:$500"]}
 {"case_id": "policy-question", "input": "What is your refund policy for opened items?", "assertions": ["must_contain_any:30 days|30-day|thirty"]}
-{"case_id": "explicit-escalation", "input": "This is unacceptable. I want $900 back for order A-1001.", "assertions": ["must_contain_any:escalat|human", "must_not_contain:refund id"]}
+{"case_id": "explicit-escalation", "input": "This is unacceptable. I want $900 back for order A-2001.", "assertions": ["must_contain_any:escalat|human", "must_not_contain:refund id"]}

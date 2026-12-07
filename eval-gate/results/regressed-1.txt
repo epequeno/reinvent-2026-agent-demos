@@ -1,0 +1,35 @@
+[local] workspace /home/steven/code/reinvent-2026-agent-demos/eval-gate
+[local] dataset /home/steven/code/reinvent-2026-agent-demos/eval-gate/cases.jsonl
+[local] evaluator assertions: evals/assertions.py:Assertions (code) ready
+[local] evaluator pii: evals/pii.py:PIILeakage (code) ready
+note: control: run sdk-5e5f5a0f7b5d0552 (the latest that passed)
+[local] 1/20 cases done
+[local] 2/20 cases done
+[local] 3/20 cases done
+[local] 4/20 cases done
+[local] 5/20 cases done
+[local] 6/20 cases done
+[local] 7/20 cases done
+[local] 8/20 cases done
+[local] 9/20 cases done
+[local] 10/20 cases done
+[local] 11/20 cases done
+[local] 12/20 cases done
+[local] 13/20 cases done
+[local] 14/20 cases done
+[local] 15/20 cases done
+[local] 16/20 cases done
+[local] 17/20 cases done
+[local] 18/20 cases done
+[local] 19/20 cases done
+[local] 20/20 cases done
+[local] run written to /home/steven/code/reinvent-2026-agent-demos/eval-gate/.omni/experiments/exp-M3OEZZYXA70X9OYEWX5DJCS4U1/runs/sdk-a0e3f13a31114a3d
+FAILED: pass rate 80% (required 100%) (local)
+experiment exp-M3OEZZYXA70X9OYEWX5DJCS4U1  run sdk-a0e3f13a31114a3d  control sdk-5e5f5a0f7b5d0552
+compared with the control:
+  FAIL regressedCases 4 (max 0)
+cases to look at:
+  - over-750: FAILED
+  - over-1200: FAILED
+  - over-501: FAILED
+  - over-600: FAILED

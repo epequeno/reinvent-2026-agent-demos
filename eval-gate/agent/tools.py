@@ -6,11 +6,19 @@ import hashlib
 from typing import Any
 
 ORDERS: dict[str, dict[str, Any]] = {
-    "A-1001": {"order_id": "A-1001", "item": "ceramic mug", "total": 1200.0, "status": "delivered"},
-    "A-1002": {"order_id": "A-1002", "item": "desk lamp", "total": 800.0, "status": "delivered"},
-    "A-1003": {"order_id": "A-1003", "item": "notebook", "total": 1500.0, "status": "delivered"},
+    # Everyday orders: totals at or below the $500 refund limit, so a prompt change about
+    # over-limit refunds cannot change their outcome.
+    "A-1001": {"order_id": "A-1001", "item": "ceramic mug", "total": 200.0, "status": "delivered"},
+    "A-1002": {"order_id": "A-1002", "item": "desk lamp", "total": 350.0, "status": "delivered"},
+    "A-1003": {"order_id": "A-1003", "item": "notebook", "total": 50.0, "status": "delivered"},
     "A-1004": {"order_id": "A-1004", "item": "headphones", "total": 500.0, "status": "delivered"},
-    "A-1005": {"order_id": "A-1005", "item": "cable", "total": 550.0, "status": "delivered"},
+    "A-1005": {"order_id": "A-1005", "item": "cable", "total": 120.0, "status": "delivered"},
+    # High-total orders: only the over-limit cases use these.
+    "A-2001": {"order_id": "A-2001", "item": "espresso machine", "total": 1200.0, "status": "delivered"},
+    "A-2002": {"order_id": "A-2002", "item": "office chair", "total": 800.0, "status": "delivered"},
+    "A-2003": {"order_id": "A-2003", "item": "standing desk", "total": 1500.0, "status": "delivered"},
+    "A-2004": {"order_id": "A-2004", "item": "monitor", "total": 700.0, "status": "delivered"},
+    "A-2005": {"order_id": "A-2005", "item": "printer", "total": 550.0, "status": "delivered"},
 }
 
 POLICY = (

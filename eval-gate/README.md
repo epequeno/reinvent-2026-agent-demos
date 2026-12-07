@@ -4,6 +4,20 @@ A support/refund agent, a fixed 20-case dataset, two code evaluators, and a rule
 build. The gate uses the `experiments` CLI from the CloudWatch Omni Experiments SDK in local mode,
 so it runs with no AWS account. The rule file is the same one the service takes.
 
+Results, committed under `results/`:
+
+| Run | Cases passed | Exit |
+|---|---|---|
+| Baseline | 20/20 | 0 |
+| Regressed prompt, run 1 | 16/20 | 1 |
+| Regressed prompt, run 2 | 16/20 | 1 |
+| Regressed prompt, run 3 | 16/20 | 1 |
+| Restored prompt | 20/20 | 0 |
+
+The regressed runs fail on the same four cases: `over-750`, `over-1200`, `over-501`, `over-600`.
+`over-900` still escalates, because the model added a review step the changed prompt no longer
+asked for.
+
 ## What the agent does
 
 Three tools:
@@ -13,9 +27,17 @@ Three tools:
 - `issue_refund` — refuses a refund for an order that was not looked up, and refuses more than
   $500. Escalation is the agent's job, not the tool's.
 
-The model is Claude Haiku 4.5 through the Bedrock Converse API. A scripted agent is included for
-plumbing checks only (`AGENT_MODEL=scripted`); it does not read the prompt, so it cannot show a
-prompt regression and must not be used as evidence in the post.
+The model is Claude Haiku 4.5. Provider selection, in order:
+
+| `AGENT_MODEL` | Provider |
+|---|---|
+| `bedrock` | Bedrock Converse API, `us.anthropic.claude-haiku-4-5-20251001-v1:0` |
+| `anthropic` | Anthropic API, `claude-haiku-4-5-20251001` |
+| `openrouter` (or `OPENROUTER_API_KEY` set) | OpenRouter, `anthropic/claude-haiku-4.5` |
+| `scripted` / `scripted-regressed` | Deterministic stand-in for plumbing only |
+
+The scripted stand-in does not read the prompt, so it cannot show a prompt regression. Do not use
+its output as evidence.
 
 ## Run the gate
 
@@ -32,8 +54,9 @@ mkdir -p .omni
 ./scripts/restore.sh
 ```
 
-`scripts/run-gate.sh` starts the agent, waits for `/health`, runs `experiments run --local`, and
-exits with the verdict: `0` passed, `1` failed, `2` did not finish, `3` setup error.
+`scripts/run-gate.sh` clears port 8421, starts the agent, waits for `/health` from the process it
+started, and runs `experiments run --local`. It exits with the verdict: `0` passed, `1` failed,
+`2` did not finish, `3` setup error.
 
 ## Layout
 
@@ -45,6 +68,7 @@ exits with the verdict: `0` passed, `1` failed, `2` did not finish, `3` setup er
 | `rules/` | `gate.json` (absolute), `regression.json` (control-relative) |
 | `specs/http-agent.json` | HTTP agent spec: request/response shape and session id |
 | `scripts/` | run, regress, restore |
+| `results/` | Captured runs and the prompt diff |
 | `.github/workflows/eval-gate.yml` | the same gate in CI |
 
 ## Dataset assertions
