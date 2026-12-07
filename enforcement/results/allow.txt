@@ -1,0 +1,12 @@
+[hook] before_tool_call refund_policy allow: No policy for 'lookup_order'.
+[tool] lookup_order {"order_id": "A-1001"} -> success {"orderId": "A-1001", "item": "espresso machine", "status": "delivered", "total": 1200.0, "refunded": false}
+[hook] before_tool_call refund_policy allow: Refund $200.00 for order A-1001 is within policy.
+[tool] issue_refund {"order_id": "A-1001", "amount": 200} -> success {"status": "refunded", "refundId": "RF-31C3357E", "orderId": "A-1001", "amount": 200.0}
+[agent] Done! I've issued a $200 refund to your original payment method for the cracked steam wand. 
+
+**Refund Details:**
+- Refund ID: RF-31C3357E
+- Amount: $200.00
+- Order: A-1001
+
+The refund should appear in your account within 3-5 business days.

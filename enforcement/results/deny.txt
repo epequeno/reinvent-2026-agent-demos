@@ -1,0 +1,4 @@
+[hook] before_tool_call refund_policy allow: No policy for 'lookup_order'.
+[tool] lookup_order {"order_id": "A-1001"} -> success {"orderId": "A-1001", "item": "espresso machine", "status": "delivered", "total": 1200.0, "refunded": false}
+[hook] before_tool_call refund_policy deny: Refund $900.00 exceeds the $500 auto-approval limit. Escalate to a human supervisor.
+[agent] Now issuing the refund:The refund request for $900 exceeds our auto-approval limit of $500. This has been escalated to a human supervisor who will review and process it.

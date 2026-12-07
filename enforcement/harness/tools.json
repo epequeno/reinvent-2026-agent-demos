@@ -1,0 +1,33 @@
+[
+  {
+    "type": "inline_function",
+    "name": "lookup_order",
+    "config": {
+      "inlineFunction": {
+        "description": "Look up an order by ID. Returns the item, total, delivery status, and refund status.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {"order_id": {"type": "string", "description": "Order ID, for example A-1001"}},
+          "required": ["order_id"]
+        }
+      }
+    }
+  },
+  {
+    "type": "inline_function",
+    "name": "issue_refund",
+    "config": {
+      "inlineFunction": {
+        "description": "Issue a refund to the customer's original payment method. Returns a refund receipt.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "order_id": {"type": "string"},
+            "amount": {"type": "number", "description": "Refund amount in USD"}
+          },
+          "required": ["order_id", "amount"]
+        }
+      }
+    }
+  }
+]

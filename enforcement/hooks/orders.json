@@ -1,0 +1,26 @@
+{
+  "A-1001": {
+    "orderId": "A-1001",
+    "item": "espresso machine",
+    "status": "delivered",
+    "total": 1200.0,
+    "refunded": false,
+    "email": "jamie@example.com"
+  },
+  "A-1002": {
+    "orderId": "A-1002",
+    "item": "desk lamp",
+    "status": "shipped",
+    "total": 350.0,
+    "refunded": false,
+    "email": "priya@example.com"
+  },
+  "A-1003": {
+    "orderId": "A-1003",
+    "item": "notebook",
+    "status": "delivered",
+    "total": 50.0,
+    "refunded": true,
+    "email": "sam@example.com"
+  }
+}

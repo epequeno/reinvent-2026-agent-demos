@@ -1,0 +1,12 @@
+[hook] before_tool_call refund_policy deny: Hook target timed out after 1 seconds
+[agent] I'm unable to look up the order right now due to a system timeout. Please try again in a moment, or provide me with any additional order details that might help expedite the process.
+HOOKS: [
+  {
+    "hookEventId": "713db9f1-0804-4902-a7cf-ddc75622f10a",
+    "name": "refund_policy",
+    "type": "before_tool_call",
+    "decision": "deny",
+    "reason": "Hook target timed out after 1 seconds"
+  }
+]
+restored hook timeout to 5s
