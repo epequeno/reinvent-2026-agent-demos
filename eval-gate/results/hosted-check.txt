@@ -1,0 +1,8 @@
+ok    credentials                  arn:aws:sts::840965456460:assumed-role/AWSReservedSSO_AdministratorAccess_87c88fa735cbaed4/epequeno
+ok    Experiments API              https://cloudwatch-omni.us-east-1.api.aws answered
+note  agent                        specs/http-agent.json is not a Runtime ARN; it is not called here
+ok    dataset                      cases.jsonl: 20 cases
+ok    scoring Builtin.Helpfulness  bedrock-agentcore:GetEvaluator and Evaluate are allowed
+FAIL  spans                        ResourceNotFoundException: Log group 'aws/spans' does not exist for account ID '840965456460' (Service: AWSLogs; Status Code: 400; Error Code: ResourceNotFoundException; Request ID: dc9454d6-cfc2-4672-8fc6-9f374d918e93; Proxy: null)
+                                   -> check logs:StartQuery on aws/spans
+not ready: fix the FAIL lines above
