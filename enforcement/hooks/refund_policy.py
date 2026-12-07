@@ -57,12 +57,14 @@ def lambda_handler(event, _context):
         raise RuntimeError("simulated hook failure")
 
     hook_context = event.get("context", {})
-    if hook_context.get("toolName") != "issue_refund":
-        return {"decision": "allow", "reason": f"No policy for '{hook_context.get('toolName')}'."}
-
-    args = _tool_input(hook_context)
-    if args is None:
-        return {"decision": "deny", "reason": "Tool input was truncated or unreadable; cannot evaluate policy."}
-
-    decision, reason = _check_refund(args)
+    tool_name = hook_context.get("toolName")
+    if tool_name != "issue_refund":
+        decision, reason = "allow", f"No policy for '{tool_name}'."
+    else:
+        args = _tool_input(hook_context)
+        if args is None:
+            decision, reason = "deny", "Tool input was truncated or unreadable; cannot evaluate policy."
+        else:
+            decision, reason = _check_refund(args)
+    print(json.dumps({"tool": tool_name, "decision": decision, "reason": reason}, default=str))
     return {"decision": decision, "reason": reason}
