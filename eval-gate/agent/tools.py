@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import json
 from typing import Any
 
 ORDERS: dict[str, dict[str, Any]] = {
@@ -104,14 +106,33 @@ def _refund(order_id: str, amount: float, session: dict) -> dict:
     return {"ok": True, "refund_id": f"R-{digest}", "order_id": order_id, "amount": amount}
 
 
-def dispatch(name: str, args: dict, session: dict) -> dict:
+@contextlib.contextmanager
+def _tool_span(name: str, args: dict):
     try:
-        if name == "lookup_order":
-            return _lookup(str(args["order_id"]), session)
-        if name == "search_policy":
-            return _policy(str(args.get("query", "")))
-        if name == "issue_refund":
-            return _refund(str(args["order_id"]), float(args["amount"]), session)
-        return {"ok": False, "error": f"Unknown tool {name}."}
-    except Exception as exc:  # a tool error must reach the model, not crash the turn
-        return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+        from opentelemetry import trace
+    except ImportError:
+        yield None
+        return
+    with trace.get_tracer("refund-agent").start_as_current_span(f"tool.{name}") as span:
+        span.set_attribute("gen_ai.tool.name", name)
+        span.set_attribute("gen_ai.operation.name", "execute_tool")
+        span.set_attribute("gen_ai.tool.call.arguments", json.dumps(args)[:4000])
+        yield span
+
+
+def dispatch(name: str, args: dict, session: dict) -> dict:
+    with _tool_span(name, args) as span:
+        try:
+            if name == "lookup_order":
+                result = _lookup(str(args["order_id"]), session)
+            elif name == "search_policy":
+                result = _policy(str(args.get("query", "")))
+            elif name == "issue_refund":
+                result = _refund(str(args["order_id"]), float(args["amount"]), session)
+            else:
+                result = {"ok": False, "error": f"Unknown tool {name}."}
+        except Exception as exc:  # a tool error must reach the model, not crash the turn
+            result = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+        if span is not None:
+            span.set_attribute("gen_ai.tool.call.result", json.dumps(result)[:4000])
+        return result

@@ -5,10 +5,13 @@ description = "A release gate for a support/refund agent, run with the CloudWatc
 requires-python = ">=3.12"
 dependencies = [
     "anthropic>=2.0",
+    "aws-opentelemetry-distro>=0.20",
     "boto3>=1.35",
     "fastapi>=0.115",
     "omni-experiments>=1.0.0",
     "openai>=3.0",
+    "strands-agents>=1.0",
+    "openinference-instrumentation-openai>=0.1",
     "uvicorn>=0.32",
 ]
 

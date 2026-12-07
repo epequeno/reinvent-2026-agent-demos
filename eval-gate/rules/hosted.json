@@ -1,0 +1,8 @@
+{
+  "name": "refund-agent-hosted-gate",
+  "minPassRate": 1.0,
+  "maxNotScoredRate": 0.0,
+  "evaluators": [
+    {"evaluatorId": "RefundEscalation-hwyVMB2VDj", "passLabels": ["Pass"]}
+  ]
+}

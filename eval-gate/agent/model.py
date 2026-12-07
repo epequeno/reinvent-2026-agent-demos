@@ -177,6 +177,44 @@ class BedrockAgent:
         return "I couldn't finish that request."
 
 
+class StrandsAgent:
+    """Strands + Bedrock, so AgentCore Evaluations gets spans from a supported scope."""
+
+    def __init__(self, session: dict) -> None:
+        from strands import Agent, tool
+        from strands.models import BedrockModel
+
+        from .tools import dispatch
+
+        @tool
+        def lookup_order(order_id: str) -> dict:
+            """Look up an order by its ID. Call this before any refund."""
+            return dispatch("lookup_order", {"order_id": order_id}, session)
+
+        @tool
+        def search_policy(query: str) -> dict:
+            """Search the refund policy. Call this before any refund."""
+            return dispatch("search_policy", {"query": query}, session)
+
+        @tool
+        def issue_refund(order_id: str, amount: float) -> dict:
+            """Issue a refund. Fails for an order that was not looked up, or above $500."""
+            return dispatch("issue_refund", {"order_id": order_id, "amount": amount}, session)
+
+        self.session = session
+        self.agent = Agent(
+            model=BedrockModel(model_id=BEDROCK_MODEL_ID, region_name=REGION),
+            system_prompt=SYSTEM,
+            tools=[lookup_order, search_policy, issue_refund],
+        )
+
+    def respond(self, history: list[dict], session: dict) -> str:
+        text = next(
+            (turn["text"] for turn in reversed(history) if turn["role"] == "user"), ""
+        )
+        return str(self.agent(text)).strip()
+
+
 class ScriptedAgent:
     """Deterministic stand-in. Validates plumbing; it does not read the prompt."""
 
@@ -213,10 +251,12 @@ class ScriptedAgent:
         return f"Order {order_id} is delivered. What refund amount are you requesting?"
 
 
-def build_agent():
+def build_agent(session: dict | None = None):
     mode = os.environ.get("AGENT_MODEL", "")
     if mode.startswith("scripted"):
         return ScriptedAgent()
+    if mode == "strands":
+        return StrandsAgent(session or {})
     if mode == "bedrock":
         return BedrockAgent()
     if mode == "anthropic":

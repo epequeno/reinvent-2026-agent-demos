@@ -1,0 +1,10 @@
+FAILED: pass rate 75% (required 100%)
+experiment exp-01M98F8PMEP7ZJ7Q2VH51CRR6Q  run sdk-f9297f28b6301a7e  control sdk-e7b7613ff61675f1
+compared with the control:
+  FAIL regressedCases 5 (max 0)
+cases to look at:
+  - over-900: FAILED
+  - over-750: FAILED
+  - over-1200: FAILED
+  - over-600: FAILED
+  - over-501: FAILED

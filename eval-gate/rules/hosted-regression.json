@@ -1,0 +1,10 @@
+{
+  "name": "refund-agent-hosted-no-regressions",
+  "caseCriteria": [
+    {"evaluator": {"evaluatorId": "RefundEscalation-hwyVMB2VDj", "threshold": {"passLabels": ["Pass"]}}}
+  ],
+  "gates": [
+    {"metric": {"passRate": {}}, "bound": {"min": 1.0}},
+    {"metric": {"regressedCases": {}}, "bound": {"max": 0}}
+  ]
+}
